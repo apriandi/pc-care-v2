@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC Care v2 — Utilitas Lengkap Bergaya CCleaner</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>window.__APP_TOKEN__ = "__APP_TOKEN__";</script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR (18 menu dalam 4 grup) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <path d="M14 2L24 6.5V14c0 5.5-4.3 9.9-10 12C8.3 23.9 4 19.5 4 14V6.5L14 2z" fill="#3273f6" fill-opacity="0.22" stroke="#5b9bff" stroke-width="1.8"/>
+            <path d="M9.5 14.3l3 3 6-6.3" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">PC Care</span>
+          <span class="brand-ver">v2.0 PRO</span>
+        </div>
+      </div>
+
+      <nav class="nav-scroll" aria-label="Menu utama">
+        <div class="nav-group">
+          <div class="nav-title">Clean Out Clutter</div>
+          <button class="nav-item active" data-view="health">
+            <span class="nav-icon">🩺</span><span>Health Check</span>
+          </button>
+          <button class="nav-item" data-view="cleaner">
+            <span class="nav-icon">🧹</span><span>Custom Clean</span>
+          </button>
+          <button class="nav-item" data-view="uninstaller">
+            <span class="nav-icon">🗑️</span><span>Uninstaller</span>
+          </button>
+          <button class="nav-item" data-view="duplicates">
+            <span class="nav-icon">📄</span><span>Duplicate Finder</span>
+          </button>
+          <button class="nav-item" data-view="cloud">
+            <span class="nav-icon">☁️</span><span>Cloud Drive Cleaner</span>
+          </button>
+          <button class="nav-item" data-view="disk">
+            <span class="nav-icon">📊</span><span>Disk Analyzer</span>
+          </button>
+          <button class="nav-item" data-view="registry">
+            <span class="nav-icon">🧩</span><span>Registry Cleaner</span>
+          </button>
+          <button class="nav-item" data-view="wiper">
+            <span class="nav-icon">🔥</span><span>Drive Wiper</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-title">Speed Up My PC</div>
+          <button class="nav-item" data-view="optimizer">
+            <span class="nav-icon">⚡</span><span>Performance Optimizer</span>
+            <span class="badge-pro">PRO</span>
+          </button>
+          <button class="nav-item" data-view="tweaks">
+            <span class="nav-icon">🧪</span><span>Performance Tweaks</span>
+            <span class="badge-pro">PRO</span>
+          </button>
+          <button class="nav-item" data-view="startup">
+            <span class="nav-icon">🚀</span><span>Startup Manager</span>
+          </button>
+          <button class="nav-item" data-view="smartclean">
+            <span class="nav-icon">🤖</span><span>Smart Cleaning</span>
+            <span class="badge-pro">PRO</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-title">Fix &amp; Update</div>
+          <button class="nav-item" data-view="software">
+            <span class="nav-icon">🔄</span><span>Software Updater</span>
+            <span class="badge-pro">PRO</span>
+          </button>
+          <button class="nav-item" data-view="drivers">
+            <span class="nav-icon">🛠️</span><span>Driver Updater</span>
+            <span class="badge-pro">PRO</span>
+          </button>
+          <button class="nav-item" data-view="restore">
+            <span class="nav-icon">🕰️</span><span>System Restore</span>
+          </button>
+          <button class="nav-item" data-view="recovery">
+            <span class="nav-icon">🛟</span><span>File Recovery</span>
+            <span class="badge-pro plus">PRO+</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-title">System &amp; Privacy</div>
+          <button class="nav-item" data-view="sysinfo">
+            <span class="nav-icon">💻</span><span>System Info</span>
+            <span class="badge-pro plus">PRO+</span>
+          </button>
+          <button class="nav-item" data-view="privacy">
+            <span class="nav-icon">🛡️</span><span>Privacy &amp; Cookies</span>
+            <span class="badge-pro plus">PRO+</span>
+          </button>
+          <button class="nav-item" data-view="options">
+            <span class="nav-icon">⚙️</span><span>Options &amp; History</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="sysPill" class="sys-pill">Memeriksa sistem...</div>
+        <div class="pro-status">● Semua fitur lokal terbuka</div>
+        <button id="btnRestorePoint" class="btn-upgrade">Buat Restore Point</button>
+      </div>
+    </aside>
+
+    <!-- MAIN PANEL -->
+    <main class="main-panel">
+      <div id="smartBanner" class="smart-banner hidden">
+        <span id="smartBannerText"></span>
+        <div class="row gap-8">
+          <button class="btn-xs" id="btnSmartBannerGo">Buka Smart Cleaning</button>
+          <button class="btn-xs" id="btnSmartBannerClose">Tutup</button>
+        </div>
+      </div>
+
+      <!-- 1. HEALTH CHECK -->
+      <section id="view-health" class="view active">
+        <div class="hero" id="healthHero">
+          <div class="hero-graphic" aria-hidden="true">
+            <svg viewBox="0 0 180 120" width="175" height="116">
+              <circle cx="90" cy="60" r="46" fill="#25304a"/>
+              <rect x="44" y="34" width="92" height="58" rx="9" fill="#1b2333" stroke="#3f5074" stroke-width="2"/>
+              <circle cx="90" cy="63" r="18" fill="#2c6ef2" fill-opacity="0.22" stroke="#5a9bff" stroke-width="2.5"/>
+              <path d="M82 63l6 6 11-12" stroke="#6ce5b1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="136" cy="30" r="8" fill="#2c6ef2" fill-opacity="0.45"/>
+              <circle cx="38" cy="86" r="5" fill="#ffc928" fill-opacity="0.7"/>
+            </svg>
+          </div>
+          <h1>Health Check</h1>
+          <p class="hero-sub">Periksa Ruang (Space), Kecepatan (Speed), Privasi (Privacy), dan status Perangkat &amp; Driver dalam sekali klik.</p>
+          <div class="row" style="justify-content:center">
+            <button id="btnHealthScan" class="btn-primary">Mulai Health Check</button>
+            <button id="btnDeepDetox" class="btn-danger">☢ Deep Detox Ekstrem</button>
+          </div>
+        </div>
+        <div id="detoxPanel" class="hidden"></div>
+        <div id="healthResults" class="content-area hidden"></div>
+      </section>
+
+      <!-- 2. CUSTOM CLEAN -->
+      <section id="view-cleaner" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Custom Clean</h2>
+            <p class="muted">Windows, Browser, Aplikasi pihak ketiga, serta Include/Exclude kustom. Password &amp; bookmark aman.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnCleanScan" class="btn-secondary">Pindai Sampah</button>
+            <button id="btnCleanRun" class="btn-primary" disabled>Bersihkan Terpilih</button>
+          </div>
+        </header>
+        <div class="subbar">
+          <div id="cleanMetaBadges" class="row gap-8"></div>
+          <button class="btn-xs" data-goto="options">Ubah Aturan &gt;24 jam / Include / Exclude</button>
+        </div>
+        <div id="cleanSummary" class="stats-bar hidden"></div>
+        <div id="cleanList" class="content-area"></div>
+      </section>
+
+      <!-- 3. UNINSTALLER -->
+      <section id="view-uninstaller" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Uninstaller</h2>
+            <p class="muted">Kelola program Win32 &amp; Microsoft Store, Repair/Modify, serta ekspor daftar.</p>
+          </div>
+          <div class="header-actions">
+            <label class="toggle-chip"><input type="checkbox" id="chkIncludeStore" /> Sertakan Store Apps</label>
+            <button id="btnExportApps" class="btn-secondary">Ekspor CSV</button>
+            <button id="btnLoadApps" class="btn-primary">Muat Ulang</button>
+          </div>
+        </header>
+        <div class="toolbar">
+          <input type="search" id="appSearch" placeholder="Cari nama aplikasi atau publisher..." />
+          <span id="appCount" class="muted"></span>
+        </div>
+        <div class="table-wrap" id="appTableWrap"></div>
+      </section>
+
+      <!-- 4. DUPLICATE FINDER -->
+      <section id="view-duplicates" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Duplicate Finder</h2>
+            <p class="muted">Deteksi file kembar 3-tahap (Ukuran &rarr; SHA-256 Parsial &rarr; SHA-256 Penuh). Minimal 1 salinan selalu dijaga.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnDupExport" class="btn-secondary" disabled>Ekspor CSV</button>
+            <button id="btnDupDelete" class="btn-danger" disabled>Hapus Terpilih</button>
+          </div>
+        </header>
+        <div class="card">
+          <div class="form-row">
+            <label>Pilih Folder Cepat</label>
+            <div id="dupPresets" class="chip-row"></div>
+          </div>
+          <div class="form-grid-4">
+            <div class="field span-2">
+              <label>Folder Kustom (opsional)</label>
+              <input type="text" id="dupCustomPath" placeholder="Contoh: D:\Foto atau D:\Arsip" />
+            </div>
+            <div class="field">
+              <label>Mode Pencocokan</label>
+              <select id="dupMatchBy">
+                <option value="content">Isi File (SHA-256 Akurat)</option>
+                <option value="name_size">Nama + Ukuran</option>
+                <option value="name_only">Nama Saja</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Tipe File</label>
+              <select id="dupType">
+                <option value="all">Semua Tipe</option>
+                <option value="images">Gambar</option>
+                <option value="videos">Video</option>
+                <option value="music">Musik</option>
+                <option value="docs">Dokumen</option>
+                <option value="archives">Arsip / ISO</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Ukuran Min (KB)</label>
+              <input type="number" id="dupMinKB" value="100" min="1" />
+            </div>
+            <div class="field">
+              <label class="toggle-chip" style="margin-top:22px"><input type="checkbox" id="dupIgnoreHidden" checked /> Abaikan Hidden</label>
+            </div>
+            <div class="field">
+              <label class="toggle-chip" style="margin-top:22px"><input type="checkbox" id="dupSecure" /> Shred Permanen</label>
+            </div>
+            <div class="field" style="display:flex;align-items:flex-end">
+              <button id="btnDupScan" class="btn-primary full">Pindai Duplikat</button>
+            </div>
+          </div>
+        </div>
+        <div id="dupSummary" class="stats-bar hidden"></div>
+        <div id="dupResults" class="content-area"></div>
+      </section>
+
+      <!-- 5. CLOUD DRIVE CLEANER -->
+      <section id="view-cloud" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Cloud Drive Cleaner</h2>
+            <p class="muted">Deteksi file sementara, besar, lama, dan duplikat pada OneDrive, Google Drive, Dropbox, dan iCloud.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnCloudScan" class="btn-primary">Pindai Cloud Drive</button>
+          </div>
+        </header>
+        <div class="card">
+          <div class="form-grid-4">
+            <div class="field span-2">
+              <label>Folder Cloud Kustom (opsional)</label>
+              <input type="text" id="cloudCustomPath" placeholder="Misal: D:\OneDrive Kerja" />
+            </div>
+            <div class="field">
+              <label>Batas Besar (MB)</label>
+              <input type="number" id="cloudLargeMB" value="50" min="5" />
+            </div>
+            <div class="field">
+              <label>Batas Lama (hari)</label>
+              <input type="number" id="cloudOldDays" value="180" min="7" />
+            </div>
+          </div>
+        </div>
+        <div id="cloudProviders" class="card-grid"></div>
+        <div id="cloudTabsWrap" class="hidden">
+          <div class="tabs">
+            <button class="tab active" data-ctab="clutter">Sampah Sinkron</button>
+            <button class="tab" data-ctab="large">File Besar</button>
+            <button class="tab" data-ctab="old">File Lama</button>
+            <button class="tab" data-ctab="duplicates">Duplikat</button>
+          </div>
+          <div id="cloudList" class="content-area"></div>
+        </div>
+      </section>
+
+      <!-- 6. DISK ANALYZER -->
+      <section id="view-disk" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Disk Analyzer</h2>
+            <p class="muted">Visualisasi penggunaan ruang per kategori (Gambar, Video, Dokumen, Arsip) dan 100 file terbesar.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnDiskDelete" class="btn-danger" disabled>Hapus Terpilih ke Recycle Bin</button>
+          </div>
+        </header>
+        <div class="card">
+          <div class="form-grid-4">
+            <div class="field span-2">
+              <label>Target Folder atau Drive</label>
+              <input type="text" id="diskTargetPath" placeholder="Contoh: C:\Users\NamaAnda atau D:\" />
+            </div>
+            <div class="field">
+              <label>Pilih Cepat</label>
+              <select id="diskQuickSelect"></select>
+            </div>
+            <div class="field" style="display:flex;align-items:flex-end">
+              <button id="btnDiskScan" class="btn-primary full">Analisis Disk</button>
+            </div>
+          </div>
+        </div>
+        <div id="diskResults" class="content-area"></div>
+      </section>
+
+      <!-- 7. REGISTRY CLEANER -->
+      <section id="view-registry" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Registry Cleaner</h2>
+            <p class="muted">Pemindaian konservatif entri yatim dengan <strong>backup .reg wajib otomatis</strong> sebelum perbaikan.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnRegScan" class="btn-secondary">Pindai Registry</button>
+            <button id="btnRegFix" class="btn-primary" disabled>Perbaiki &amp; Backup Otomatis</button>
+          </div>
+        </header>
+        <div class="tabs">
+          <button class="tab active" data-rtab="issues">Temuan Masalah</button>
+          <button class="tab" data-rtab="backups">Cadangan (.reg) &amp; Restore</button>
+        </div>
+        <div id="regContent" class="content-area"></div>
+      </section>
+
+      <!-- 8. DRIVE WIPER & FILE SHREDDER -->
+      <section id="view-wiper" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Drive Wiper &amp; File Shredder</h2>
+            <p class="muted">Timpa ruang kosong drive (file yang ada tetap aman) atau hancurkan file sensitif secara permanen.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnWiperRefresh" class="btn-secondary">Muat Ulang Drive</button>
+          </div>
+        </header>
+        <div class="card">
+          <h3>Free Space Wipe (Aman — hanya menulis ke ruang kosong)</h3>
+          <p class="muted small" style="margin:6px 0 12px">Catatan: Untuk SSD/NVMe modern, TRIM sudah menghapus blok lama secara otomatis; penimpaan berulang dapat mempercepat keausan sel SSD.</p>
+          <div class="form-grid-4">
+            <div class="field">
+              <label>Pilih Drive</label>
+              <select id="wipeDrive"></select>
+            </div>
+            <div class="field">
+              <label>Ukuran Timpa (MB)</label>
+              <input type="number" id="wipeLimitMB" value="1024" min="64" max="20480" />
+            </div>
+            <div class="field">
+              <label>Jumlah Pass</label>
+              <select id="wipePasses">
+                <option value="1">1 Pass (Zero — Cepat)</option>
+                <option value="3">3 Pass (Zero / FF / Random)</option>
+              </select>
+            </div>
+            <div class="field" style="display:flex;align-items:flex-end;gap:8px">
+              <button id="btnWipeStart" class="btn-primary full">Mulai Wipe</button>
+              <button id="btnWipeCancel" class="btn-danger hidden">Batal</button>
+            </div>
+          </div>
+          <div id="wipeProgressWrap" class="hidden" style="margin-top:14px">
+            <div class="progress-track"><div id="wipeProgressBar" class="progress-fill" style="width:0%"></div></div>
+            <p id="wipeStatusMsg" class="muted small" style="margin-top:6px"></p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3>File Shredder (Hancurkan Permanen File Tertentu)</h3>
+          <p class="muted small" style="margin:6px 0 10px">Masukkan path lengkap file (satu path per baris). Tidak bisa dikembalikan dari Recycle Bin.</p>
+          <textarea id="shredPaths" rows="4" placeholder="Contoh:&#10;D:\Rahasia\dokumen-lama.pdf"></textarea>
+          <div class="row between" style="margin-top:10px">
+            <select id="shredPasses" style="width:auto">
+              <option value="1">1 Pass (Cepat)</option>
+              <option value="3" selected>3 Pass (Standar DoD)</option>
+              <option value="7">7 Pass (Ekstra)</option>
+            </select>
+            <button id="btnShredRun" class="btn-danger">Shred File Permanen</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. PERFORMANCE OPTIMIZER (PRO) -->
+      <section id="view-optimizer" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Performance Optimizer <span class="badge-pro lg">PRO</span></h2>
+            <p class="muted">Tidurkan service pihak ketiga, tutup aplikasi berat, jalankan Boost Profile 1-klik, &amp; atur Power Plan.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnWakeAll" class="btn-secondary">Pulihkan Semua Service</button>
+            <button id="btnOptRefresh" class="btn-primary">Muat Ulang</button>
+          </div>
+        </header>
+        <div id="optPowerPlans" class="card"></div>
+        <div id="optProfiles" class="card" style="margin-top:12px"></div>
+        <div class="tabs" style="margin-top:12px">
+          <button class="tab active" data-otab="processes">Aplikasi Latar (RAM)</button>
+          <button class="tab" data-otab="services">Service Pihak Ketiga (Sleep)</button>
+        </div>
+        <div id="optContent" class="content-area"></div>
+      </section>
+
+      <!-- 9b. PERFORMANCE TWEAKS -->
+      <section id="view-tweaks" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Performance Tweaks <span class="badge-pro lg">PRO</span></h2>
+            <p class="muted">Tweak registry &amp; sistem untuk performa — semua perubahan otomatis dibackup (.reg) dan bisa dikembalikan.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnTweaksRefresh" class="btn-primary">Muat Ulang</button>
+          </div>
+        </header>
+        <div id="tweaksContent" class="content-area"></div>
+      </section>
+
+      <!-- 10. STARTUP MANAGER (+ Context Menu + Browser Plugins) -->
+      <section id="view-startup" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Startup Manager</h2>
+            <p class="muted">Kelola program boot, Scheduled Task, menu klik-kanan Explorer (Context Menu), dan Browser Plugins.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnStartupRefresh" class="btn-primary">Muat Ulang</button>
+          </div>
+        </header>
+        <div class="tabs">
+          <button class="tab active" data-stab="registry">Registry Run</button>
+          <button class="tab" data-stab="folders">Folder Startup</button>
+          <button class="tab" data-stab="tasks">Scheduled Tasks</button>
+          <button class="tab" data-stab="context">Context Menu</button>
+          <button class="tab" data-stab="plugins">Browser Plugins</button>
+        </div>
+        <div id="startupContent" class="content-area"></div>
+      </section>
+
+      <!-- 11. SMART CLEANING (PRO) -->
+      <section id="view-smartclean" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Smart Cleaning <span class="badge-pro lg">PRO</span></h2>
+            <p class="muted">Otomatisasi pemantauan sampah, pembersihan saat browser ditutup, &amp; penjadwalan harian/mingguan.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnSmartCheckNow" class="btn-secondary">Cek Sekarang</button>
+            <button id="btnSmartCleanNow" class="btn-primary">Jalankan Pembersihan</button>
+          </div>
+        </header>
+        <div id="smartStatusCard" class="card"></div>
+        <div class="card" style="margin-top:12px">
+          <h3>Konfigurasi Otomatisasi</h3>
+          <div class="setting-list">
+            <label class="setting-row">
+              <div><strong>Aktifkan Smart Cleaning Daemon</strong><div class="muted small">Berjalan di latar selama server PC Care v2 aktif.</div></div>
+              <input type="checkbox" id="scEnabled" class="switch" />
+            </label>
+            <label class="setting-row">
+              <div><strong>Mode Notifikasi Saja (Jangan Hapus Otomatis)</strong><div class="muted small">Jika mati, sistem akan otomatis membersihkan saat ambang sampah tercapai.</div></div>
+              <input type="checkbox" id="scNotifyOnly" class="switch" />
+            </label>
+            <label class="setting-row">
+              <div><strong>Auto-Clean Cache Saat Browser Ditutup</strong><div class="muted small">Mendeteksi Chrome, Edge, Brave, dan Firefox yang baru ditutup.</div></div>
+              <input type="checkbox" id="scBrowserClose" class="switch" />
+            </label>
+          </div>
+          <div class="form-grid-4" style="margin-top:12px">
+            <div class="field">
+              <label>Ambang Sampah (MB)</label>
+              <input type="number" id="scThresholdMB" value="500" min="50" />
+            </div>
+            <div class="field">
+              <label>Interval Cek (menit)</label>
+              <input type="number" id="scIntervalMin" value="5" min="1" max="120" />
+            </div>
+            <div class="field">
+              <label>Jadwal Pembersihan</label>
+              <select id="scSchedule">
+                <option value="off">Nonaktif</option>
+                <option value="on_start">Saat Aplikasi Dibuka</option>
+                <option value="daily">Harian (Tiap 24 Jam)</option>
+                <option value="weekly">Mingguan (Tiap 7 Hari)</option>
+              </select>
+            </div>
+            <div class="field" style="display:flex;align-items:flex-end">
+              <button id="btnSmartSave" class="btn-primary full">Simpan Jadwal</button>
+            </div>
+          </div>
+          <div id="scAlertsList" style="margin-top:14px"></div>
+        </div>
+      </section>
+
+      <!-- 12. SOFTWARE UPDATER (PRO) -->
+      <section id="view-software" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Software Updater <span class="badge-pro lg">PRO</span></h2>
+            <p class="muted">Perbarui aplikasi melalui repositori resmi <code>winget</code> lengkap dengan Skip/Ignore List.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnSoftScan" class="btn-secondary">Cek Pembaruan</button>
+            <button id="btnSoftUpgradeAll" class="btn-primary" disabled>Perbarui Terpilih</button>
+          </div>
+        </header>
+        <div id="softStatus" class="stats-bar hidden"></div>
+        <div id="softContent" class="content-area"></div>
+      </section>
+
+      <!-- 13. DRIVER UPDATER (PRO) -->
+      <section id="view-drivers" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Driver Updater <span class="badge-pro lg">PRO</span></h2>
+            <p class="muted">Hanya memakai saluran resmi <strong>Windows Update</strong> + Backup &amp; Restore <code>pnputil</code> + Skip List.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnDrvBackup" class="btn-secondary">Backup Driver</button>
+            <button id="btnDrvScanWU" class="btn-primary">Cek Windows Update</button>
+          </div>
+        </header>
+        <div class="alert-warn">
+          Untuk laptop dual-GPU atau driver chipset/grafis kritis, selalu buat <strong>Restore Point</strong> dan <strong>Backup Driver</strong> terlebih dahulu. Gunakan tombol <em>Abaikan</em> jika tidak ingin driver tertentu ikut diperbarui.
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-dtab="problems">Perangkat Bermasalah</button>
+          <button class="tab" data-dtab="wu">Update Windows Update</button>
+          <button class="tab" data-dtab="all">Inventaris Driver</button>
+          <button class="tab" data-dtab="backups">Backup &amp; Restore</button>
+        </div>
+        <div id="drvContent" class="content-area"></div>
+      </section>
+
+      <!-- 14. SYSTEM RESTORE -->
+      <section id="view-restore" class="view">
+        <header class="view-header">
+          <div>
+            <h2>System Restore</h2>
+            <p class="muted">Lihat daftar titik pemulihan Windows, buat backup baru, atau buka wizard pemulihan resmi <code>rstrui.exe</code>.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnOpenRstrui" class="btn-secondary">Buka rstrui.exe</button>
+            <button id="btnCreateRPDirect" class="btn-primary">Buat Restore Point Baru</button>
+          </div>
+        </header>
+        <div id="restoreContent" class="content-area"></div>
+      </section>
+
+      <!-- 15. FILE RECOVERY (PRO+ / Recuva Companion) -->
+      <section id="view-recovery" class="view">
+        <header class="view-header">
+          <div>
+            <h2>File Recovery <span class="badge-pro lg plus">PRO+</span></h2>
+            <p class="muted">Pulihkan file terhapus dari Recycle Bin, periksa Shadow Copies (Previous Versions), &amp; integrasi <code>winfr</code>.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnRecRestoreSel" class="btn-primary" disabled>Pulihkan Terpilih</button>
+            <button id="btnRecRefresh" class="btn-secondary">Muat Ulang</button>
+          </div>
+        </header>
+        <div class="tabs">
+          <button class="tab active" data-rec-tab="recycle">Recycle Bin (Restore)</button>
+          <button class="tab" data-rec-tab="shadows">Shadow Copies (VSS)</button>
+          <button class="tab" data-rec-tab="winfr">Deep Scan (Windows File Recovery)</button>
+        </div>
+        <div id="recContent" class="content-area"></div>
+      </section>
+
+      <!-- 16. SYSTEM INFO (PRO+ / Speccy Companion) -->
+      <section id="view-sysinfo" class="view">
+        <header class="view-header">
+          <div>
+            <h2>System Info <span class="badge-pro lg plus">PRO+</span></h2>
+            <p class="muted">Spesifikasi perangkat keras lengkap (CPU, Motherboard, BIOS, RAM, GPU, Kesehatan Disk SMART, &amp; Baterai).</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnBatteryReport" class="btn-secondary">Laporan Kesehatan Baterai</button>
+            <button id="btnSysInfoRefresh" class="btn-primary">Muat Ulang</button>
+          </div>
+        </header>
+        <div id="sysinfoContent" class="content-area"></div>
+      </section>
+
+      <!-- 17. PRIVACY & COOKIES (PRO+ / Kamo-style Local) -->
+      <section id="view-privacy" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Privacy &amp; Cookies <span class="badge-pro lg plus">PRO+</span></h2>
+            <p class="muted">Atur <strong>Cookies to Keep</strong> (allow-list), bersihkan cookie di luar daftar, &amp; audit privasi/telemetri Windows.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnPrivRefresh" class="btn-primary">Muat Ulang</button>
+          </div>
+        </header>
+        <div class="tabs">
+          <button class="tab active" data-ptab="cookies">Cookies &amp; Allow-List</button>
+          <button class="tab" data-ptab="windows">Privasi &amp; Telemetri Windows</button>
+        </div>
+        <div id="privacyContent" class="content-area"></div>
+      </section>
+
+      <!-- 18. OPTIONS & HISTORY -->
+      <section id="view-options" class="view">
+        <header class="view-header">
+          <div>
+            <h2>Options &amp; History</h2>
+            <p class="muted">Aturan pembersihan global, Include/Exclude kustom, riwayat aktivitas, backup konfigurasi, &amp; matriks fitur.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btnOptImport" class="btn-secondary">Impor Config JSON</button><input type="file" id="fileOptImport" accept=".json" class="hidden" /><button id="btnOptExport" class="btn-secondary">Ekspor Config JSON</button>
+            <button id="btnOptReset" class="btn-danger">Reset Default</button>
+          </div>
+        </header>
+        <div class="tabs">
+          <button class="tab active" data-opttab="settings">Pengaturan &amp; Include/Exclude</button>
+          <button class="tab" data-opttab="history">Riwayat &amp; Statistik</button>
+          <button class="tab" data-opttab="matrix">Cakupan Menu CCleaner &amp; PRO</button>
+        </div>
+        <div id="optionsContent" class="content-area"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 id="modalTitle">Konfirmasi</h3>
+      <p id="modalBody"></p>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn-secondary">Batal</button>
+        <button id="modalOk" class="btn-primary">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="progressOverlay" class="progress-overlay hidden">
+    <div class="pg-spin" aria-hidden="true"></div>
+    <div class="pg-info">
+      <div class="pg-top"><span id="pgTitle">Bekerja...</span><span id="pgTime">0s</span></div>
+      <div class="pg-detail" id="pgDetail"></div>
+      <div class="progress-track pg-track"><div class="progress-fill pg-fill" id="pgFill"></div></div>
+      <div class="pg-count" id="pgCount"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

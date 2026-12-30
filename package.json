@@ -1,0 +1,59 @@
+{
+  "name": "pc-cleaner-node",
+  "version": "2.0.0",
+  "description": "PC Care v2 — Utilitas PC lengkap bergaya CCleaner (Free + Pro + Pro Plus) berbasis Node.js untuk Windows 10/11",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "node server.js",
+    "desktop": "cmd /c \"set ELECTRON_RUN_AS_NODE=&& electron electron-main.js\"",
+    "dist": "electron-builder --win",
+    "icon": "node scripts/make-icon.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "electron": "^44.13.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.pccare.v2",
+    "productName": "PC Care v2",
+    "asar": true,
+    "asarUnpack": [
+      "server.js",
+      "lib/**/*",
+      "public/**/*",
+      "node_modules/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron-main.js",
+      "server.js",
+      "lib/**/*",
+      "public/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PC Care v2"
+    }
+  }
+}
