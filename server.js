@@ -183,7 +183,7 @@ app.post('/api/updater/drivers/backup', wrap(async () => backupDrivers()));
 app.post('/api/updater/drivers/restore', wrap(async (req) => restoreDrivers(req.body?.name)));
 app.post('/api/updater/drivers/device-action', wrap(async (req) => fixProblemDevice(req.body?.instanceId, req.body?.action)));
 
-// System Restore & File Recovery (Pro Plus / Recuva Companion)
+// System Restore & File Recovery (PRO+)
 app.get('/api/recovery/restore-points', wrap(async () => listRestorePoints()));
 app.post('/api/recovery/restore-point', wrap(async (req) => createRestorePoint(req.body?.description || 'PC Care Backup')));
 app.post('/api/recovery/open-rstrui', wrap(async () => openSystemRestoreUI()));
@@ -192,7 +192,7 @@ app.post('/api/recovery/recycle-restore', wrap(async (req) => restoreRecycleBinI
 app.get('/api/recovery/shadows', wrap(async () => listShadowCopies()));
 app.get('/api/recovery/winfr', wrap(async () => checkWinFR()));
 
-// System Info (Speccy-style)
+// System Info
 app.get('/api/sysinfo/overview', wrap(async () => getSystemInfo()));
 app.post('/api/sysinfo/battery', wrap(async () => generateBatteryReport()));
 

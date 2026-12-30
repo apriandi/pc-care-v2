@@ -1,6 +1,6 @@
 # PC Care v2 — Node.js PC Cleaner & Optimizer (Windows 10/11)
 
-Implementasi lokal lengkap berbasis **Node.js + Express** (tanpa dependency native berat) yang mengakomodasi seluruh menu utama **CCleaner v7**, **Classic Tools**, **Options**, serta fitur **Professional / Professional Plus / Premium**.
+Implementasi lokal lengkap berbasis **Node.js + Express** (tanpa dependency native berat) yang mencakup seluruh kebutuhan perawatan, pembersihan, dan optimasi PC Windows 10/11 — dari pembersih sampah, registry, startup, hingga updater software/driver dan privacy tools.
 
 ## Daftar Lengkap 18 Menu
 
@@ -16,6 +16,8 @@ Implementasi lokal lengkap berbasis **Node.js + Express** (tanpa dependency nati
 
 ### 2. Speed Up My PC
 - **Performance Optimizer** — Tutup aplikasi latar pemakan RAM, istirahatkan & pulihkan service pihak ketiga, **Boost Profile / Game Mode** (preset 1-klik), dan switcher **Power Plan**.
+- **Performance Tweaks (PRO)** — 9 tweak registry/sistem untuk performa (animasi, transparansi, Game Bar/DVR, aplikasi background, tips & iklan, GPU hardware scheduling, fast startup, memory compression, hibernasi) dengan backup `.reg` otomatis dan status real-time.
+- **Deep Detox Ekstrem** — Orkestrasi Nuclear Clean 1-klik dari halaman Health Check: baseline health → deep clean semua kategori → registry fix → privacy lockdown → audit startup/driver → health rescan dengan perbandingan skor.
 - **Startup Manager** — 5 tab terpadu: **Registry Run** (`StartupApproved`), **Folder Startup**, **Scheduled Task**, **Context Menu** (backup & toggle aman), dan **Browser Plugins / Extensions** (Chrome, Edge, Brave, Firefox).
 - **Smart Cleaning (Pro)** — Background daemon di `server.js`: pemantau ambang sampah otomatis, deteksi penutupan browser untuk auto-clean cache, dan jadwal pembersihan otomatis (Harian / Mingguan / Saat Start).
 
@@ -23,12 +25,12 @@ Implementasi lokal lengkap berbasis **Node.js + Express** (tanpa dependency nati
 - **Software Updater (Pro)** — Cek & perbarui aplikasi via `winget`, update satuan atau massal, **Skip / Ignore List** persisten, dan log detail.
 - **Driver Updater (Pro)** — Inventaris driver PnP, perangkat bermasalah/nonaktif, cek & pasang update resmi Microsoft Windows Update COM, **Skip / Ignore List**, **Backup Driver (`pnputil /export-driver`)**, serta **Restore Driver (`pnputil /add-driver`)** dari folder cadangan.
 - **System Restore** — Daftar seluruh Restore Point Windows, buat baru, dan buka antarmuka resmi `rstrui.exe`.
-- **File Recovery (Pro+ / Recuva Companion)** — Inspeksi & pulihkan file dari Recycle Bin, lihat Windows Shadow Copies (`vssadmin list shadows`), deteksi **Windows File Recovery (`winfr`)**, dan generator perintah pemulihan raw disk.
+- **File Recovery (PRO+)** — Inspeksi & pulihkan file dari Recycle Bin, lihat Windows Shadow Copies (`vssadmin list shadows`), deteksi **Windows File Recovery (`winfr`)**, dan generator perintah pemulihan raw disk.
 
 ### 4. System & Privacy
-- **System Info (Pro+ / Speccy Companion)** — OS, CPU, Motherboard, BIOS, detail modul RAM, GPU, kesehatan disk fisik (SMART/Health), adapter jaringan, serta generator **Battery Report** (`powercfg /batteryreport`).
-- **Privacy & Cookies (Pro+ / Kamo-style Local)** — Manajemen **Cookies to Keep** (allow-list), inspeksi/hapus selektif database cookie browser (menggunakan `node:sqlite` jika tersedia di Node.js 22.5+ & saat browser ditutup), serta audit & toggle **Windows Privacy/Telemetry** (Advertising ID, Tips, Bing Search, Tailored Experiences, Activity History).
-- **Options & History** — Pengaturan menyeluruh (aturan >24 jam, Secure Delete, Include/Exclude kustom, ekspor/impor konfigurasi JSON), **Riwayat Aktivitas & Total Ruang Dibebaskan**, serta **Matriks Cakupan CCleaner Free vs Premium**.
+- **System Info (PRO+)** — OS, CPU, Motherboard, BIOS, detail modul RAM, GPU, kesehatan disk fisik (SMART/Health), adapter jaringan, serta generator **Battery Report** (`powercfg /batteryreport`).
+- **Privacy & Cookies (PRO+)** — Manajemen **Cookies to Keep** (allow-list), inspeksi/hapus selektif database cookie browser (menggunakan `node:sqlite` jika tersedia di Node.js 22.5+ & saat browser ditutup), serta audit & toggle **Windows Privacy/Telemetry** (Advertising ID, Tips, Bing Search, Tailored Experiences, Activity History).
+- **Options & History** — Pengaturan menyeluruh (aturan >24 jam, Secure Delete, Include/Exclude kustom, ekspor/impor konfigurasi JSON), **Riwayat Aktivitas & Total Ruang Dibebaskan**, serta **Matriks Cakupan Fitur**.
 
 ## Cara Menjalankan
 1. Klik dua kali **`run-admin.bat`** (disarankan — otomatis meminta UAC Admin, menjalankan `npm install`, lalu membuka `http://127.0.0.1:3845`).
@@ -45,5 +47,5 @@ Implementasi lokal lengkap berbasis **Node.js + Express** (tanpa dependency nati
 
 ## Catatan Penting & Keamanan
 - Server hanya mendengarkan di `127.0.0.1:3845` dengan token sesi (`X-App-Token`).
-- Fitur komersial berbasis server cloud eksternal milik vendor (seperti VPN berlangganan, Cloud Fingerprint/Kamo cloud relay, Sync Multi-PC, dan Priority Support) dijelaskan secara transparan di matriks dalam menu **Options & History**, tanpa tombol palsu.
+- Fitur lanjutan berbasis layanan cloud eksternal (seperti VPN berlangganan, layanan anti-fingerprint cloud, sinkronisasi multi-PC, dan prioritas support) dijelaskan secara transparan di matriks dalam menu **Options & History**, tanpa tombol palsu.
 - Gunakan **Buat Restore Point** dan **Backup Driver** sebelum melakukan perubahan besar pada sistem atau driver.

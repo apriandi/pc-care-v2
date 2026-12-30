@@ -1,7 +1,7 @@
 {
   "name": "pc-cleaner-node",
-  "version": "2.0.0",
-  "description": "PC Care v2 — Utilitas PC lengkap bergaya CCleaner (Free + Pro + Pro Plus) berbasis Node.js untuk Windows 10/11",
+  "version": "2.0.1",
+  "description": "PC Care v2 — Utilitas PC lengkap untuk Windows 10/11 berbasis Node.js",
   "main": "electron-main.js",
   "scripts": {
     "start": "node server.js",

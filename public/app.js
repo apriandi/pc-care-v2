@@ -1187,7 +1187,7 @@ async function loadRecoveryTab(tab) {
     $('#recContent').innerHTML = `
       <div class="card">
         <h3>Integrasi Microsoft Windows File Recovery (<code>winfr</code>)</h3>
-        <p class="muted small" style="margin:6px 0 12px">Status: ${w.installed ? `<span class="pill ok">Terpasang (${esc(w.path)})</span>` : '<span class="pill warn">Belum terpasang</span>'} — Pemulihan raw-sector disk (seperti Recuva Deep Scan) memerlukan utilitas native agar aman pada NTFS.</p>
+        <p class="muted small" style="margin:6px 0 12px">Status: ${w.installed ? `<span class="pill ok">Terpasang (${esc(w.path)})</span>` : '<span class="pill warn">Belum terpasang</span>'} — Pemulihan raw-sector disk (mode deep scan) memerlukan utilitas native agar aman pada NTFS.</p>
         <div class="form-grid-4">
           <div class="field"><label>Drive Sumber</label><input type="text" id="wfSrc" value="C:" /></div>
           <div class="field"><label>Folder Tujuan (Drive Lain)</label><input type="text" id="wfDst" value="D:\\Recovered" /></div>
@@ -1315,7 +1315,7 @@ async function loadOptionsTab(tab) {
       <div class="card">
         <h3>Aturan Pembersihan Global</h3>
         <div class="setting-list" style="margin-top:8px">
-          <label class="setting-row"><div><strong>Hanya hapus file Windows Temp yang berusia &gt;24 jam</strong><div class="muted small">Aturan klasik CCleaner agar installer aktif tidak terganggu.</div></div><input type="checkbox" id="opt24h" class="switch" ${s.onlyOlderThan24h ? 'checked' : ''} /></label>
+          <label class="setting-row"><div><strong>Hanya hapus file Windows Temp yang berusia &gt;24 jam</strong><div class="muted small">Aturan aman agar file installer yang sedang aktif tidak terganggu.</div></div><input type="checkbox" id="opt24h" class="switch" ${s.onlyOlderThan24h ? 'checked' : ''} /></label>
           <label class="setting-row"><div><strong>Aktifkan Secure Delete saat Custom Clean</strong><div class="muted small">Menimpa isi file sebelum dihapus (lebih lambat, lebih aman untuk HDD).</div></div><input type="checkbox" id="optSecure" class="switch" ${s.secureDelete ? 'checked' : ''} /></label>
         </div>
         <div class="form-grid-4" style="margin-top:12px">
@@ -1354,13 +1354,13 @@ async function loadOptionsTab(tab) {
   } else {
     $('#optionsContent').innerHTML = `
       <div class="card">
-        <h3>Cakupan Seluruh Menu CCleaner (Free + Pro + Pro Plus)</h3>
-        <div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Menu / Fitur</th><th>Tier CCleaner</th><th>Status di PC Care v2</th></tr></thead><tbody>
+        <h3>Cakupan Fitur PC Care v2</h3>
+        <div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Menu / Fitur</th><th>Kategori</th><th>Status</th></tr></thead><tbody>
           <tr><td>Health Check (4 Pilar)</td><td>Free</td><td><span class="pill ok">Aktif Lokal</span></td></tr>
           <tr><td>Custom Clean + Include/Exclude + &gt;24 jam + Secure Delete</td><td>Free / Options</td><td><span class="pill ok">Aktif Lokal</span></td></tr>
           <tr><td>Uninstaller (Win32 + Store + Repair + CSV)</td><td>Free / Tools</td><td><span class="pill ok">Aktif Lokal</span></td></tr>
           <tr><td>Duplicate Finder (3-stage SHA-256 + Filter)</td><td>Free / Tools</td><td><span class="pill ok">Aktif Lokal</span></td></tr>
-          <tr><td>Cloud Drive Cleaner</td><td>CCleaner v7</td><td><span class="pill ok">Aktif Lokal</span></td></tr>
+          <tr><td>Cloud Drive Cleaner</td><td>Utama</td><td><span class="pill ok">Aktif</span></td></tr>
           <tr><td>Disk Analyzer</td><td>Free / Tools</td><td><span class="pill ok">Aktif Lokal</span></td></tr>
           <tr><td>Registry Cleaner (Backup .reg wajib + Restore)</td><td>Free / Tools</td><td><span class="pill ok">Aktif Lokal</span></td></tr>
           <tr><td>Drive Wiper &amp; File Shredder</td><td>Free / Tools</td><td><span class="pill ok">Aktif Lokal</span></td></tr>
@@ -1370,10 +1370,10 @@ async function loadOptionsTab(tab) {
           <tr><td>Smart Cleaning + Browser-Close + Jadwal Otomatis</td><td>PRO</td><td><span class="pill ok">Aktif Lokal</span></td></tr>
           <tr><td>Software Updater (<code>winget</code> + Skip List)</td><td>PRO</td><td><span class="pill ok">Aktif Lokal</span></td></tr>
           <tr><td>Driver Updater (Windows Update + Backup/Restore + Skip List)</td><td>PRO</td><td><span class="pill ok">Aktif Lokal</span></td></tr>
-          <tr><td>File Recovery (Recuva Companion: Recycle Bin + VSS + <code>winfr</code>)</td><td>PRO+</td><td><span class="pill ok">Aktif Lokal</span></td></tr>
-          <tr><td>System Info (Speccy Companion + Battery Report)</td><td>PRO+</td><td><span class="pill ok">Aktif Lokal</span></td></tr>
+          <tr><td>File Recovery (Recycle Bin + VSS + <code>winfr</code>)</td><td>PRO+</td><td><span class="pill ok">Aktif</span></td></tr>
+          <tr><td>System Info (Detail Hardware + Battery Report)</td><td>PRO+</td><td><span class="pill ok">Aktif</span></td></tr>
           <tr><td>Privacy &amp; Cookies (Allow-list + Audit Windows Telemetry)</td><td>Options / PRO+</td><td><span class="pill ok">Aktif Lokal</span></td></tr>
-          <tr><td>VPN Berlangganan / Cloud Kamo Anti-Fingerprint Relay / Multi-PC Sync / Priority Support</td><td>Cloud Vendor</td><td><span class="pill warn">Butuh Layanan Cloud Berbayar</span></td></tr>
+          <tr><td>VPN Berlangganan / Layanan Cloud Anti-Fingerprint / Multi-PC Sync / Priority Support</td><td>Cloud Vendor</td><td><span class="pill warn">Butuh Layanan Cloud Berbayar</span></td></tr>
         </tbody></table></div>
       </div>`;
   }
